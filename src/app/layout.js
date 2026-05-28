@@ -1,9 +1,9 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Rishi Padala — Java Developer & Full-Stack Engineer',
-  description: 'Portfolio of Rishi Padala — Java Full-Stack Developer, published researcher, and final-year Computer Engineering student. Building systems that scale.',
-  keywords: ['Rishi Padala', 'Java Developer', 'Full-Stack Engineer', 'Spring Boot', 'React', 'Next.js'],
+  title: 'Rishi Padala — Java Developer & Backend Software Engineer',
+  description: 'Portfolio of Rishi Padala — Java Developer specializing in Spring Boot, backend systems, and API architecture. Final-year Computer Engineering student with 3 live deployed products and a published research paper.',
+  keywords: ['Rishi Padala', 'Java Developer', 'Backend Engineer', 'Spring Boot', 'Spring Security', 'Kafka', 'Redis', 'MongoDB'],
   authors: [{ name: 'Rishi Padala' }],
 };
 

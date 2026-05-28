@@ -18,7 +18,7 @@ const DATA = [
   },
   {
     n: '03', name: 'Spicy Symphony',
-    desc: 'Authentic Indian Restaurant Website (Full-Stack)',
+    desc: 'Authentic Indian Restaurant Website — Spring Boot + MongoDB + Twilio',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'Spring Boot', 'MongoDB', 'Twilio'],
     url: 'https://github.com/rishipadala/Spicy-Symphony',
   },

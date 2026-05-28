@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
     ═══════════════════════════════════════════════════════════════ */
 
 const NAME    = 'Rishi Padala';
-const TAGLINE = 'Software Engineer  ·  Full-Stack  ·  Java & Spring';
+const TAGLINE = 'Java Developer  ·  Backend Systems  ·  Spring Boot';
 
 export default function Loader({ onFinish, exiting }) {
   const [pct,      setPct]      = useState(0);

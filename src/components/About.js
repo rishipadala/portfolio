@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef } from 'react';
 
+/* ── Animated counter (kept from original) ── */
 function Counter({ value, suffix = '' }) {
   const ref = useRef(null);
   const ran = useRef(false);
@@ -31,99 +32,49 @@ function Counter({ value, suffix = '' }) {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   3D INTERACTIVE PHOTO CARD
-   Tilt follows mouse, dynamic light reflection, depth shadow
+   INFO STRIP — Quick key facts
    ═══════════════════════════════════════════════════════════════ */
-function PhotoCard3D() {
-  const cardRef   = useRef(null);
-  const frameRef  = useRef(null);
-  const state     = useRef({ rx: 0, ry: 0, lx: 50, ly: 50, active: false });
-  const current   = useRef({ rx: 0, ry: 0, lx: 50, ly: 50 });
-
-  const handleMove = useCallback((e) => {
-    const card = cardRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;   // 0 → 1
-    const y = (e.clientY - rect.top)  / rect.height;  // 0 → 1
-    const cx = x - 0.5;  // -0.5 → 0.5
-    const cy = y - 0.5;
-
-    state.current.ry =  cx * 28;   // Y-axis rotation (left/right tilt)
-    state.current.rx = -cy * 22;   // X-axis rotation (up/down tilt)
-    state.current.lx =  x * 100;   // Light X position
-    state.current.ly =  y * 100;   // Light Y position
-    state.current.active = true;
-  }, []);
-
-  const handleLeave = useCallback(() => {
-    state.current.rx = 0;
-    state.current.ry = 0;
-    state.current.lx = 50;
-    state.current.ly = 50;
-    state.current.active = false;
-  }, []);
-
-  /* Render loop — smooth spring lerp */
-  useEffect(() => {
-    let raf;
-    const cur = current.current;
-    const tgt = state.current;
-
-    function loop() {
-      const speed = tgt.active ? 0.12 : 0.06;
-      cur.rx += (tgt.rx - cur.rx) * speed;
-      cur.ry += (tgt.ry - cur.ry) * speed;
-      cur.lx += (tgt.lx - cur.lx) * speed;
-      cur.ly += (tgt.ly - cur.ly) * speed;
-
-      const card = cardRef.current;
-      if (card) {
-        card.style.transform =
-          `perspective(800px) rotateX(${cur.rx}deg) rotateY(${cur.ry}deg) scale3d(${tgt.active ? 1.02 : 1}, ${tgt.active ? 1.02 : 1}, 1)`;
-
-        /* Dynamic light reflection */
-        const glare = card.querySelector('.card3d__glare');
-        if (glare) {
-          glare.style.background =
-            `radial-gradient(circle at ${cur.lx}% ${cur.ly}%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 40%, transparent 70%)`;
-          glare.style.opacity = tgt.active ? '1' : '0';
-        }
-
-        /* Depth shadow */
-        const sx = -cur.ry * 0.8;
-        const sy =  cur.rx * 0.8;
-        card.style.boxShadow =
-          `${sx}px ${sy}px 30px rgba(0,0,0,0.45), 0 0 80px rgba(0,0,0,0.15)`;
-      }
-      raf = requestAnimationFrame(loop);
-    }
-    loop();
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  return (
-    <div
-      className="card3d"
-      ref={cardRef}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      data-hover
-    >
-      {/* Glare / light reflection layer */}
-      <div className="card3d__glare" />
-
-      {/* Photo */}
-      <img src="/rishi.jpg" alt="Rishi Padala" className="card3d__img" />
-
-      {/* Label — floats above in 3D */}
-      <div className="card3d__label">RISHI PADALA / 2026</div>
-
-      {/* Edge highlight */}
-      <div className="card3d__edge" />
-    </div>
-  );
-}
+const INFO_ITEMS = [
+  {
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+    ),
+    label: 'Mumbai, India',
+  },
+  {
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      </svg>
+    ),
+    label: 'B.E. Computer Engineering — AMRIT, Thane',
+  },
+  {
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+      </svg>
+    ),
+    label: 'Seeking: Java Developer / Software Engineer',
+  },
+  {
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" y1="13" x2="8" y2="13" />
+        <line x1="16" y1="17" x2="8" y2="17" />
+        <polyline points="10 9 9 9 8 9" />
+      </svg>
+    ),
+    label: 'Published Researcher — IRJET 2026',
+  },
+];
 
 export default function About() {
   return (
@@ -131,53 +82,100 @@ export default function About() {
       <div className="s__in">
         <span className="s__lbl rv">01 / About</span>
         <h2 className="s__h">
-          <span className="hw"><span className="section__heading-word-inner">Who</span></span>{' '}
-          <span className="hw"><span className="section__heading-word-inner">I Am.</span></span>
+          <span className="hw"><span className="section__heading-word-inner">Final-year engineer</span></span>{' '}
+          <span className="hw"><span className="section__heading-word-inner">who ships</span></span>{' '}
+          <span className="hw"><span className="section__heading-word-inner"><em>production-code,</em></span></span>
+          <br />
+          <span className="hw"><span className="section__heading-word-inner">not just</span></span>{' '}
+          <span className="hw"><span className="section__heading-word-inner">assignments.</span></span>
         </h2>
 
-        <div className="about__grid">
-          <PhotoCard3D />
+        {/* ── Info Strip ── */}
+        <div className="about__info-strip rv">
+          {INFO_ITEMS.map((item) => (
+            <div className="about__info-item" key={item.label}>
+              <span className="about__info-icon">{item.icon}</span>
+              <span className="about__info-text">{item.label}</span>
+            </div>
+          ))}
+        </div>
 
-          <div className="about__text rv">
+        {/* ── Editorial Bio ── */}
+        <div className="about__editorial">
+          <div className="about__bio rv">
             <p>
-              I&apos;m a final-year Computer Engineering student at Atma Malik Institute of Technology,
-              building <strong>production-grade systems </strong> since my third year. I don&apos;t just
-              learn frameworks — <em>I ship products.</em>
+              I&apos;m <strong>Rishi Padala</strong>, a final-year Computer Engineering student at
+              Atma Malik Institute of Technology and Research, Thane. I&apos;ve been building{' '}
+              <strong>production-grade backend systems</strong> since my third year — not tutorial
+              projects, but <em>deployed, containerized, live-on-the-internet applications</em> that
+              real users interact with. My primary domain is <strong>Java and Spring Boot</strong>.
             </p>
+
             <p>
-              My flagship project, <strong>Intelli-Doc AI</strong>, is a multi-service agentic platform
-              integrating Spring Boot, Kafka, Redis, and a Python AI engine — live on Vercel, and
-              <a 
-                href="https://www.irjet.net/archives/V13/i4/IRJET-V13I0415.pdf" 
-                target="_blank" 
+              My core strength is <strong>Java and Spring Boot</strong>. I architect backend systems
+              with proper security (JWT &amp; OAuth2), message queues (Kafka), caching layers (Redis with
+              SHA-256 hashing), and RESTful APIs documented with Swagger/OpenAPI 3.0. For frontends,
+              I leverage <strong>AI-assisted development</strong> (React, Next.js) — the UI gets
+              built, the backend architecture is all mine.
+            </p>
+
+            <p>
+              My flagship project, <strong>Intelli-Doc AI</strong>, is an agentic AI-powered code
+              documentation platform. The backend is a{' '}
+              <strong>multi-service, event-driven system</strong> with Spring Boot, a Python
+              FastAPI AI microservice using Google Gemini 2.5 Flash, and a 3-layer Redis caching
+              system that reduced API calls by 60-70%. This project was{' '}
+              <a
+                href="https://www.irjet.net/archives/V13/i4/IRJET-V13I0415.pdf"
+                target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: 'var(--text)', textDecoration: 'underline', textUnderlineOffset: '4px' }}
+                className="about__link"
               >
-                <strong> published in IRJET Vol.13, April 2026.</strong>
+                published in IRJET Vol.13, April 2026
               </a>
+              , and it&apos;s live at{' '}
+              <a
+                href="https://intelli-docai.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="about__link"
+              >
+                intelli-docai.vercel.app
+              </a>.
             </p>
+
             <p>
-              I work across the full stack — Java backends, React/Next.js frontends, cloud deployments,
-              and AI integrations. My stack is <strong>intentional, not accidental.</strong>
+              Beyond Intelli-Doc, I&apos;ve built <strong>MyJournalApp</strong> — a secure,
+              multi-user journaling REST API with MongoDB, Redis caching, Kafka-powered async
+              email processing, and Docker containerization deployed on Render. I also built the
+              backend for{' '}
+              <strong>Spicy Symphony</strong>, a restaurant platform with Spring Boot APIs,
+              MongoDB Atlas, and Twilio SMS/email notifications. The stack is always backend-first.
             </p>
+
             <p>
-              Currently seeking full-time roles as a <strong>Java Developer</strong> or{' '}
-              <strong>Software Engineer</strong>. I&apos;m ready to contribute from day one.
+              I use AI tools (Claude, Cursor AI) to accelerate UI work — I&apos;m honest about that.
+              My value is in the <strong>backend architecture and system design</strong>: knowing
+              when to use Kafka vs. a simple queue, why Redis needs SHA-256 hashing, how to
+              structure a multi-agent AI microservice. I&apos;m looking for a{' '}
+              <strong>Java Developer</strong> or <strong>Backend Software Engineer</strong> role
+              where I can own systems, not just tickets.
             </p>
           </div>
 
-          <div className="about__stats">
-            <div className="st rv">
+          {/* ── Stats Column ── */}
+          <div className="about__stats rv">
+            <div className="st">
               <Counter value={3} />
-              <span className="st__lbl">Live Deployed Applications</span>
+              <span className="st__lbl">Live Deployed Products</span>
             </div>
-            <div className="st rv">
+            <div className="st">
               <Counter value={1} />
               <span className="st__lbl">Research Paper Published — IRJET 2026</span>
             </div>
-            <div className="st rv">
+            <div className="st">
               <Counter value={8} suffix="+" />
-              <span className="st__lbl">Months Active Full-Stack Development</span>
+              <span className="st__lbl">Months Active Backend Development</span>
             </div>
           </div>
         </div>
@@ -185,4 +183,3 @@ export default function About() {
     </section>
   );
 }
-
