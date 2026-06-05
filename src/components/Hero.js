@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import ProfileCard from './ProfileCard';
 
 const MARQUEE_SKILLS = [
   { name: 'Java' },
@@ -67,7 +68,7 @@ export default function Hero() {
             Java Developer &amp; Backend Software Engineer.
             <br />
             <span className="hero__role-dim">
-              Aspiring SWE. Final-year CE student. 3 live products shipped.
+              SWE. Final-year CE student. 3 live products shipped.
             </span>
           </p>
 
@@ -81,7 +82,7 @@ export default function Hero() {
             <div className="hero__meta">
               <span className="hero__meta-item">
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
                 </svg>
                 Mumbai, India
               </span>
@@ -116,16 +117,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ── Right: Profile Photo ── */}
+        {/* ── Right: 3D Profile Card ── */}
         <div className="hero__photo-wrap" ref={photoRef}>
-          <div className="hero__photo" data-hover>
-            <img src="/rishi.jpg" alt="Rishi Padala" className="hero__photo-img" />
-            <div className="hero__photo-overlay" />
-          </div>
-          <div className="hero__photo-label">
-            <span className="hero__photo-label-dot" />
-            Rishi Padala — 2026
-          </div>
+          <ProfileCard />
         </div>
       </div>
 

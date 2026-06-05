@@ -60,25 +60,43 @@ button { cursor: none; border: none; background: none; font-family: inherit; }
 }
 
 /* ═══════════════════════════════════════
-   CURSOR
+   CURSOR — Comet trail
+   Main dot: 1:1 raw speed, zero lag.
+   4 trailing ghosts with staggered lerps.
    ═══════════════════════════════════════ */
 .cur {
   position: fixed; top: 0; left: 0;
-  width: 12px; height: 12px;
-  border: 1.5px solid rgba(255,255,255,0.6);
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #e8e8e8;
   border-radius: 50%;
-  pointer-events: none; z-index: 10001;
-  mix-blend-mode: difference;
-  transition: width 0.5s var(--ease), height 0.5s var(--ease),
-              border-width 0.3s ease, background 0.3s ease;
+  pointer-events: none;
+  z-index: 10002;
   will-change: transform;
+  border: 1.5px solid transparent;
+  transition:
+    width 0.35s var(--ease), height 0.35s var(--ease),
+    margin 0.35s var(--ease), background 0.35s ease,
+    border-color 0.35s ease, opacity 0.15s ease;
 }
-.cur.is-hover {
-  width: 56px; height: 56px;
-  border-width: 1px;
-  background: rgba(255,255,255,0.06);
+.cur--hover {
+  width: 44px; height: 44px;
+  margin: -22px 0 0 -22px;
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.25);
 }
-.cur.is-hidden { opacity: 0; }
+
+/* Trail ghosts */
+.ctrail {
+  position: fixed; top: 0; left: 0;
+  border-radius: 50%;
+  background: #e8e8e8;
+  pointer-events: none;
+  z-index: 10001;
+  will-change: transform;
+  transition: opacity 0.3s ease;
+}
+.ctrail--hide { opacity: 0 !important; }
 
 /* ═══════════════════════════════════════
    LOADER — Cinematic
@@ -392,65 +410,129 @@ button { cursor: none; border: none; background: none; font-family: inherit; }
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: #666;
+  font-size: 13px;
+  color: #888;
   letter-spacing: 0.03em;
 }
 
 .hero__meta-item svg {
   flex-shrink: 0;
-  color: #555;
+  color: #777;
 }
 
 .hero__meta-dot {
-  color: #2a2a2a;
+  color: #444;
   font-size: 14px;
 }
 
 .hero__btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
 
-/* ── Hero Photo ── */
+/* ── Hero Photo wrap (kept for layout + reveal animation) ── */
 .hero__photo-wrap {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: 16px;
 }
 
-.hero__photo {
+/* ═══════════════════════════════════════
+   PROFILE — Portal / Wormhole Frame
+   ═══════════════════════════════════════ */
+.portal-container {
   position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--bg-card);
+  /* Base size — photo is always 50% of container */
+  --portal-size: 480px;
+  width: var(--portal-size);
+  height: var(--portal-size);
+  perspective: 900px;
+  cursor: grab;
+  user-select: none;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+.portal-container:active { cursor: grabbing; }
+
+.portal-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
 }
 
-.hero__photo-img {
+/* Photo — always 50% of container diameter, centred */
+.portal-photo-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+  margin-top: -25%;
+  margin-left: -25%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 5;
+  transform-style: preserve-3d;
+  box-shadow:
+    0 0 28px rgba(232, 232, 232, 0.06),
+    0 0 56px rgba(150, 150, 150, 0.03),
+    inset 0 0 18px rgba(0,0,0,0.35);
+  border: 1px solid rgba(232, 232, 232, 0.1);
+  transition: box-shadow 0.5s ease, border-color 0.5s ease;
+}
+.portal-container:hover .portal-photo-wrap {
+  box-shadow:
+    0 0 40px rgba(232, 232, 232, 0.11),
+    0 0 80px rgba(150, 150, 150, 0.05),
+    inset 0 0 18px rgba(0,0,0,0.35);
+  border-color: rgba(232, 232, 232, 0.2);
+}
+
+.portal-photo-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(80%) contrast(1.1) brightness(0.95);
-  transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  draggable: false;
+  filter: contrast(1.05) brightness(0.95);
 }
 
-.hero__photo:hover .hero__photo-img {
-  filter: grayscale(0%) contrast(1.05) brightness(1);
-}
-
-.hero__photo-overlay {
+.portal-photo-sheen {
   position: absolute;
   inset: 0;
+  border-radius: 50%;
   background: linear-gradient(
-    180deg,
+    135deg,
+    rgba(255,255,255,0.05) 0%,
     transparent 50%,
-    rgba(10, 10, 10, 0.6) 100%
+    rgba(255,255,255,0.02) 100%
   );
   pointer-events: none;
 }
 
+.portal-name {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(136, 136, 136, 0.55);
+  transition: opacity 0.5s ease;
+  opacity: 0.7;
+}
+.portal-container:hover .portal-name { opacity: 1; }
+
+/* Photo label below card */
 .hero__photo-label {
   display: flex;
   align-items: center;
@@ -461,10 +543,8 @@ button { cursor: none; border: none; background: none; font-family: inherit; }
   text-transform: uppercase;
   color: #555;
 }
-
 .hero__photo-label-dot {
-  width: 4px;
-  height: 4px;
+  width: 4px; height: 4px;
   border-radius: 50%;
   background: #555;
 }
@@ -959,7 +1039,13 @@ button { cursor: none; border: none; background: none; font-family: inherit; }
     gap: 48px;
   }
   .hero__photo-wrap {
-    max-width: 360px;
+    max-width: 480px;
+    align-items: center;
+    justify-content: center;
+  }
+  /* Tablet: shrink container, photo stays at 50% via CSS */
+  .portal-container {
+    --portal-size: 380px;
   }
   .about__editorial { grid-template-columns: 1fr; gap: 48px; }
   .about__stats { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 24px; position: static; }
@@ -970,7 +1056,7 @@ button { cursor: none; border: none; background: none; font-family: inherit; }
   .cg { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
-  .cur { display: none; }
+  .cur, .ctrail { display: none; }
   body, a, button { cursor: auto; }
   .nav__links { display: none; }
   .nav__hamburger { display: flex; }
@@ -978,7 +1064,12 @@ button { cursor: none; border: none; background: none; font-family: inherit; }
   .hero__btns { flex-direction: column; width: 100%; }
   .hero__btns .b { width: 100%; justify-content: center; }
   .hero__scroll { display: none; }
-  .hero__photo-wrap { max-width: 280px; }
+  .hero__photo-wrap { max-width: 340px; align-items: center; }
+  /* Mobile: smaller container, geometry scales automatically */
+  .portal-container {
+    --portal-size: 300px;
+  }
+  .portal-name { font-size: 9px; letter-spacing: 0.2em; }
   .about__info-strip { flex-direction: column; }
   .about__info-item { width: 100%; }
   .s { padding: 80px 0; }
