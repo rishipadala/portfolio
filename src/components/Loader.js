@@ -22,16 +22,16 @@ export default function Loader({ onFinish, exiting }) {
 
   /* ─── Phase timeline ─── */
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase(1), 500);
-    const t2 = setTimeout(() => setPhase(2), 1200);
-    const t3 = setTimeout(() => setPhase(3), 1800);
+    const t1 = setTimeout(() => setPhase(1), 180);
+    const t2 = setTimeout(() => setPhase(2), 480);
+    const t3 = setTimeout(() => setPhase(3), 760);
     return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
   }, []);
 
   /* ─── Progress counter (starts after tagline) ─── */
   useEffect(() => {
     if (phase < 3) return;
-    const dur   = 1600;
+    const dur   = 650;
     const start = performance.now();
     const tick  = (now) => {
       const p = Math.min((now - start) / dur, 1);

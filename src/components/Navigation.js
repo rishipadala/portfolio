@@ -8,7 +8,7 @@ export default function Navigation() {
   const links = [
     { href: '#about', label: 'About' },
     { href: '#stack', label: 'Stack' },
-    { href: '#projects', label: 'Work' },
+    { href: '#projects', label: 'Projects' },
     { href: '#credentials', label: 'Credentials' },
     { href: '#contact', label: 'Contact' },
   ];

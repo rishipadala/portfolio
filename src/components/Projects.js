@@ -89,7 +89,7 @@ export default function Projects() {
       </div>
 
       <div className="s__in">
-        <span className="s__lbl rv">03 / Work</span>
+        <span className="s__lbl rv">03 / Projects</span>
         <h2 className="s__h">
           <span className="hw"><span className="section__heading-word-inner">Selected</span></span>{' '}
           <span className="hw"><span className="section__heading-word-inner">Projects.</span></span>
