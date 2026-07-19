@@ -68,7 +68,7 @@ export default function Hero() {
             Java Developer &amp; Backend Software Engineer.
             <br />
             <span className="hero__role-dim">
-              SWE. Final-year CE student. 3 live products shipped.
+              Software Engineer. 3 live products shipped.
             </span>
           </p>
 

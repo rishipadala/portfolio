@@ -1,7 +1,7 @@
 'use client';
 
 const EDU = [
-  { t: 'B.E. Computer Engineering', s: 'Atma Malik Institute of Technology and Research, Thane', y: '2022–2026', sc: 'CGPA: 7.41' },
+  { t: 'B.E. Computer Engineering', s: 'Atma Malik Institute of Technology and Research, Thane', y: '2022–2026', sc: 'CGPA: 7.25' },
   { t: 'HSC (XII)', s: 'Utkarsha Vidyalaya Jr. & Sr. College, Virar', y: '2022', sc: '68.33%' },
   { t: 'SSC (X)', s: 'U.S English Academy H.S., Nalasopara', y: '2020', sc: '85.40%' },
 ];
@@ -28,7 +28,7 @@ export default function Credentials() {
         <div className="rc rv" data-hover>
           <div className="rc__top">
             <div>
-              <span className="rc__lbl">Published Research</span>
+              <span className="rc__lbl">Engineering Journal Paper</span>
               <h3 className="rc__title">
                 <a
                   href="https://www.irjet.net/archives/V13/i4/IRJET-V13I0415.pdf"

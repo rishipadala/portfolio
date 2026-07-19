@@ -63,7 +63,7 @@ const INFO_ITEMS = [
         <polyline points="10 9 9 9 8 9" />
       </svg>
     ),
-    label: 'Published Researcher — IRJET 2026',
+    label: 'Paper Published in IRJET — Vol.13, 2026',
   },
 ];
 
@@ -140,7 +140,7 @@ export default function About() {
             </div>
             <div className="st">
               <Counter value={1} />
-              <span className="st__lbl">Research Paper — IRJET 2026</span>
+              <span className="st__lbl">Paper Published — IRJET Journal, 2026</span>
             </div>
             <div className="st">
               <Counter value={70} suffix="%" />
