@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import ProfileCard from './ProfileCard';
+import HeroPortrait from './HeroPortrait';
 
 const MARQUEE_SKILLS = [
   { name: 'Java' },
@@ -38,12 +38,12 @@ export default function Hero() {
     /* Body (desc + meta + buttons) */
     tl.from(rowRef.current, { opacity: 0, y: 30, duration: 0.7, ease: 'power3.out' }, '-=0.3');
 
-    /* Photo reveal */
+    /* Photo reveal — scale + fade in */
     if (photoRef.current) {
       tl.from(photoRef.current, {
-        clipPath: 'inset(100% 0 0 0)',
+        scale: 0.85,
         opacity: 0,
-        duration: 1.2,
+        duration: 1.4,
         ease: 'power4.out',
       }, '-=1.0');
     }
@@ -56,7 +56,7 @@ export default function Hero() {
         <div className="hero__content">
           <div className="hero__topline rv">
             <span className="hero__topline-dot" />
-            Available for work In-Office & Remote — Mumbai/Hyderabad/Bangalore - India — 2026
+            Available for work In-Office &amp; Remote — Mumbai/Hyderabad/Bangalore - India — 2026
           </div>
 
           <h1 className="hero__heading" ref={headRef}>
@@ -117,9 +117,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ── Right: 3D Profile Card ── */}
+        {/* ── Right: Magnetic Glass Portrait ── */}
         <div className="hero__photo-wrap" ref={photoRef}>
-          <ProfileCard />
+          <HeroPortrait />
         </div>
       </div>
 
