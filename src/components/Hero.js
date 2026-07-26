@@ -100,7 +100,7 @@ export default function Hero() {
                 <span className="b-arrow">→</span>
               </a>
               <a
-                href="/Rishi_Padala_Resume_v2.pdf"
+                href="/Rishi_Padala_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="b b--out"

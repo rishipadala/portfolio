@@ -5,6 +5,11 @@ export const metadata = {
   description: 'Portfolio of Rishi Padala — Java Developer specializing in Spring Boot, backend systems, and API architecture. Final-year Computer Engineering student with 3 live deployed products and a paper published in IRJET engineering journal.',
   keywords: ['Rishi Padala', 'Java Developer', 'Backend Engineer', 'Spring Boot', 'Spring Security', 'Kafka', 'Redis', 'MongoDB'],
   authors: [{ name: 'Rishi Padala' }],
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.png',
+  },
 };
 
 export default function RootLayout({ children }) {
